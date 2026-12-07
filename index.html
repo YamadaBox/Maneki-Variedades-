@@ -9,8 +9,7 @@
   ============ PREENCHER ANTES DE PUBLICAR ============
   Procure por "PREENCHER" neste arquivo e troque:
   1) WhatsApp: no link wa.me use 55 + DDD + numero, sem espacos (ex.: 5511999999999)
-  2) Horario de funcionamento
-  (Endereco e mapa ja estao preenchidos.)
+  (Endereco, mapa e horario ja estao preenchidos. Falta so o WhatsApp.)
   ====================================================
 -->
 <style>
@@ -25,6 +24,18 @@ h1,h2,h3{font-family:"Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif
 .btn-wa{background:var(--green);color:#fff;box-shadow:0 4px 14px rgba(31,157,85,.4)}
 .btn-wa:hover{filter:brightness(1.08)}
 .btn-gold{background:var(--gold);color:var(--red-d)}
+[hidden]{display:none!important}
+.sug{background:#fff9ee}
+.sug .box{max-width:620px;margin:0 auto;background:#fff;border:2px solid #f3dcc0;border-radius:18px;padding:26px}
+.sug textarea{width:100%;min-height:110px;resize:vertical;padding:12px 14px;border:2px solid #e3c9a5;border-radius:12px;font:inherit;color:var(--ink);margin-bottom:10px}
+.sug textarea:focus{outline:3px solid var(--gold);border-color:var(--red)}
+.sug .note{font-size:.85rem;opacity:.75;margin-bottom:14px}
+.sug .done{text-align:center}
+.sug .done h3{font-size:1.5rem;color:var(--green);margin-bottom:12px}
+.sug .err{color:var(--red-d);font-size:.9rem;margin-top:10px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.btn-map{background:var(--red);color:#fff}
+.btn-map:hover{background:var(--red-d)}
 header{background:var(--red-d);color:#fff;position:sticky;top:0;z-index:10}
 header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
 header strong{font-size:1.1rem;color:var(--gold)}
@@ -109,9 +120,9 @@ footer{background:#2b0a0d;color:#e8cfa8;text-align:center;padding:22px 0;font-si
 <section class="why">
  <div class="wrap">
   <h2>Por que a Maneki?</h2>
-  <p class="sub">Há mais de 15 anos atendendo a vizinhança.</p>
+  <p class="sub">Há mais de 20 anos atendendo o bairro.</p>
   <div class="grid">
-   <div class="card"><h3>Tradição desde 2006</h3><p>Uma loja que faz parte do dia a dia do bairro.</p></div>
+   <div class="card"><h3>Mais de 20 anos de tradição</h3><p>Desde 2006, uma loja que faz parte do dia a dia do bairro.</p></div>
    <div class="card"><h3>Variedade</h3><p>Do essencial da casa até presentes, em um só lugar.</p></div>
    <div class="card"><h3>Atendimento próximo</h3><p>Pergunte pelo WhatsApp antes de vir e economize tempo.</p></div>
   </div>
@@ -127,11 +138,36 @@ footer{background:#2b0a0d;color:#e8cfa8;text-align:center;padding:22px 0;font-si
     <!-- PREENCHER os dados abaixo -->
     <p><b>Endereço:</b><br>Rua Martins, 507 · Paulicéia</p>
     <p><b>Cidade:</b><br>São Bernardo do Campo - SP</p>
-    <p><b>Horário:</b><br>PREENCHER: dias e horários de funcionamento</p>
+    <p><b>Horário:</b><br>Segunda a sábado: 9h às 18h<br>Domingo: 8h às 12h</p>
     <p><b>WhatsApp:</b><br>PREENCHER: (00) 00000-0000</p>
-    <a class="btn btn-wa" href="https://wa.me/5500000000000">Chamar no WhatsApp</a>
+    <div style="display:flex;flex-wrap:wrap;gap:10px">
+     <a class="btn btn-map" href="https://www.google.com/maps/search/?api=1&query=Rua+Martins+507+Paulic%C3%A9ia+S%C3%A3o+Bernardo+do+Campo+SP" target="_blank" rel="noopener">📍 Como chegar</a>
+     <a class="btn btn-wa" href="https://wa.me/5500000000000">Chamar no WhatsApp</a>
+    </div>
    </div>
    <iframe class="map" title="Mapa da Maneki Variedades e Presentes" loading="lazy" style="border:0;padding:0;width:100%" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Rua+Martins,+507,+Paulic%C3%A9ia,+S%C3%A3o+Bernardo+do+Campo,+SP&output=embed"></iframe>
+  </div>
+ </div>
+</section>
+
+<section class="sug" id="sugestao">
+ <div class="wrap">
+  <h2>Sua opinião vale muito</h2>
+  <p class="sub">Queremos ouvir você. Conte o que gostaria de encontrar na Maneki.</p>
+  <div class="box">
+   <form id="sugForm" autocomplete="off">
+    <label for="sugMsg"><b>O que você gostaria de encontrar na Maneki?</b></label>
+    <textarea id="sugMsg" maxlength="500" required placeholder="Escreva aqui sua sugestão..."></textarea>
+    <div class="hp" aria-hidden="true"><label>Não preencha <input type="text" id="sugHp" tabindex="-1" autocomplete="off"></label></div>
+    <p class="note">🔒 Anônimo: não pedimos nome nem contato. Não escreva dados pessoais.</p>
+    <button class="btn btn-map" type="submit" id="sugBtn">Enviar sugestão</button>
+    <p class="err" id="sugErr" hidden></p>
+   </form>
+   <div class="done" id="sugOk" hidden>
+    <h3>Resposta enviada! ✅</h3>
+    <p style="margin-bottom:16px">Obrigado por ajudar a Maneki a melhorar.</p>
+    <button class="btn btn-gold" type="button" id="sugReset">Enviar outra resposta</button>
+   </div>
   </div>
  </div>
 </section>
@@ -150,5 +186,36 @@ footer{background:#2b0a0d;color:#e8cfa8;text-align:center;padding:22px 0;font-si
 
 <a class="btn btn-wa fab" href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Maneki." aria-label="Chamar no WhatsApp">WhatsApp</a>
 
+<script>
+/* ===== PREENCHER: dados do Google Forms (veja as instrucoes enviadas na conversa) =====
+   FORM_ACTION: link do formulario terminando em /formResponse
+   FORM_ENTRY : codigo do campo, no formato entry.1234567890 */
+var FORM_ACTION = "PREENCHER_LINK_formResponse";
+var FORM_ENTRY  = "PREENCHER_entry.0000000000";
+
+(function(){
+  var f=document.getElementById('sugForm'), ok=document.getElementById('sugOk'),
+      err=document.getElementById('sugErr'), btn=document.getElementById('sugBtn'),
+      msg=document.getElementById('sugMsg'), hp=document.getElementById('sugHp');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var txt=msg.value.trim();
+    if(!txt||hp.value){return;}
+    if(FORM_ACTION.indexOf('PREENCHER')===0||FORM_ENTRY.indexOf('PREENCHER')===0){
+      err.textContent='O envio ainda não foi configurado.'; err.hidden=false; return;
+    }
+    err.hidden=true; btn.disabled=true;
+    var fd=new FormData(); fd.append(FORM_ENTRY,txt);
+    fetch(FORM_ACTION,{method:'POST',mode:'no-cors',body:fd}).then(function(){
+      f.hidden=true; ok.hidden=false;
+    }).catch(function(){
+      err.textContent='Não foi possível enviar agora. Tente novamente.'; err.hidden=false; btn.disabled=false;
+    });
+  });
+  document.getElementById('sugReset').addEventListener('click',function(){
+    f.reset(); btn.disabled=false; ok.hidden=true; f.hidden=false; msg.focus();
+  });
+})();
+</script>
 </body>
 </html>
