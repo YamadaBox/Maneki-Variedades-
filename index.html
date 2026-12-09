@@ -14,12 +14,12 @@
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@400;500;600&family=Lilita+One&display=swap" rel="stylesheet">
 <style>
 :root{
-  --cream:#fff6e5; --paper:#fffaf0; --sand:#f8e9c9; --line:#ecd3a8; --gold:#f2b63c;
+  --cream:#fff6e5; --paper:#ffffff; --sand:#fff3dc; --line:#f3dcc0; --gold:#f2b63c;
   --olive:#7f0c13; --olive-d:#5c0910; --brown:#2b1a14;
-  --rust:#b3121b; --rust-d:#7f0c13; --ink:#2b1a14; --soft:#7a5f4a; --green:#2f7d4f;
+  --rust:#b3121b; --rust-d:#7f0c13; --ink:#2b1a14; --soft:#7a5f4a; --green:#1f9d55;
   --serif:"Cormorant Garamond","Playfair Display",Georgia,serif;
   --sans:"Jost","Trebuchet MS","Segoe UI",system-ui,sans-serif;
 }
@@ -98,7 +98,7 @@ section{padding:54px 0}
 /* ---------- categorias (círculos) ---------- */
 .catbar{display:grid;grid-template-columns:repeat(8,1fr);gap:12px;margin-bottom:38px}
 .cat-link{display:flex;flex-direction:column;align-items:center;text-align:center;text-decoration:none;gap:10px;padding:6px 2px}
-.cat-link .blob{width:100%;max-width:112px;aspect-ratio:.86/1;border-radius:50%;background:radial-gradient(circle at 50% 35%,#fff7e6,var(--sand));border:1px solid var(--line);display:grid;place-items:center;font-size:2.6rem;transition:transform .25s,box-shadow .25s}
+.cat-link .blob{width:100%;max-width:112px;aspect-ratio:1/1;border-radius:50%;font-size:2.6rem;background:radial-gradient(circle at 50% 35%,#fff7e6,var(--sand));border:1px solid var(--line);display:grid;place-items:center;font-size:2.6rem;transition:transform .25s,box-shadow .25s}
 .cat-link:hover .blob{transform:translateY(-4px);box-shadow:0 10px 22px rgba(80,55,30,.18)}
 .cat-link b{font-family:var(--serif);font-size:1.12rem;font-weight:600;line-height:1.1}
 .cat-link small{font-size:.72rem;color:var(--soft);line-height:1.25;max-width:14ch}
@@ -132,7 +132,7 @@ section{padding:54px 0}
 .about .photo{position:relative;display:grid;place-items:center;padding:40px;
   background:radial-gradient(circle at 30% 60%,rgba(242,182,60,.35),transparent 45%),linear-gradient(135deg,#9a1019,#5c0910)}
 .about .photo::before{content:"";position:absolute;inset:0;opacity:.5;background:repeating-linear-gradient(0deg,transparent 0 58px,rgba(255,220,160,.09) 58px 60px)}
-.about .photo img{position:relative;width:250px;max-width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:50%;border:6px solid var(--paper);box-shadow:0 16px 40px rgba(0,0,0,.5)}
+.about .photo img{position:relative;width:250px;max-width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:50%;border:6px solid var(--paper);box-shadow:0 16px 40px rgba(0,0,0,.5)}
 .about .copy{padding:46px 8%;display:flex;flex-direction:column;justify-content:center;position:relative}
 .about .eyebrow{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--soft);margin-bottom:10px}
 .about h2{font-size:clamp(1.8rem,3.6vw,2.5rem);font-weight:500;margin-bottom:14px;color:var(--brown)}
@@ -159,6 +159,8 @@ section{padding:54px 0}
 .info{background:var(--paper);border:1px solid var(--line);padding:28px;border-radius:4px}
 .info p{margin-bottom:14px;font-size:.95rem}
 .info b{display:block;font-family:var(--serif);font-size:1.2rem;color:var(--rust);margin-bottom:1px}
+.info p a{color:var(--rust);font-weight:700}
+.info p a{color:var(--rust);font-weight:700}
 .btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
 .map{min-height:300px;border-radius:4px;border:1px solid var(--line);width:100%;height:100%;background:var(--sand)}
 
@@ -198,18 +200,65 @@ footer .copy{border-top:1px solid rgba(224,210,182,.2);padding-top:16px;display:
 .fab{position:fixed;right:16px;bottom:16px;z-index:40;box-shadow:0 6px 20px rgba(0,0,0,.3);border-radius:999px;padding:14px 22px}
 
 
-.ic{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.15em;flex:none}
-.perk .i,.mini i,.why .card .i,.cat .ico{color:var(--rust)}
-.why .card .i{color:var(--gold)}
-.perk .i{font-size:1.7rem}
-.cat-link .blob{color:var(--rust);font-size:2.4rem}
-.cat-link .blob .ic{stroke-width:1.2}
-.cat .ico{font-size:1.7rem;display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:var(--cream)}
-.mini i{font-size:1.6rem}
-.coupon .seal{color:var(--gold);font-size:1.5rem}
-.coupon .seal .ic{fill:var(--gold);stroke:var(--gold)}
-.btn .ic,.topbar .ic,.sug .note .ic{font-size:1.05em}
 
+.igi{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn-ig{background:linear-gradient(45deg,#f09433,#dc2743 55%,#bc1888);color:#fff}
+.btn-ig:hover{filter:brightness(1.1)}
+.herobtns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{min-height:48px}
+textarea,input{font-size:16px}
+/* ---------- Paleta Maneki 1.0 (vermelho, dourado e creme) ---------- */
+.btn{border-radius:999px;text-transform:none;letter-spacing:0;font-weight:700;font-size:1rem;padding:13px 26px}
+.btn-wa{box-shadow:0 4px 14px rgba(31,157,85,.35)}
+header.main{background:var(--rust-d);border-bottom:0;color:#fff}
+.brand b{font-family:"Lilita One","Arial Black",system-ui,sans-serif;font-weight:400;font-size:1.9rem;letter-spacing:.8px;color:var(--gold);text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.brand small{color:#fbe9c4}
+nav.menu a{color:#fff}
+nav.menu a:hover{color:var(--gold);border-bottom-color:var(--gold)}
+.hero{color:#fff;background:radial-gradient(circle at 50% 100%,transparent 0 17px,rgba(242,182,60,.16) 18px 19px,transparent 20px) 0 0/38px 19px,radial-gradient(circle at 70% 30%,#d4202a,var(--rust) 55%,var(--rust-d))}
+.hero::before{display:none}
+.hero h1{color:#fff;font-weight:600}
+.hero h1 span:last-child{color:var(--gold)}
+.hero .place{color:var(--gold)}
+.hero .place::before{background:var(--gold)}
+.hero .btn-dark{background:var(--gold);color:var(--rust-d)}
+.hero .btn-dark:hover{filter:brightness(1.08);background:var(--gold)}
+.hero .btn-line{border-color:var(--gold);color:#fff}
+.hero .btn-line:hover{background:var(--gold);color:var(--rust-d)}
+.hero .art img{border:4px solid var(--gold);box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.hero .art .label{color:var(--rust-d)}
+.perks{background:#fff;border-bottom:2px solid var(--line)}
+.st::before,.st::after{background:var(--gold);opacity:.55;height:2px}
+.st h2{color:var(--rust-d)}
+.cat-link .blob{background:#fff;border:2px solid var(--line);box-shadow:0 2px 10px rgba(127,12,19,.07)}
+.cat-link:hover .blob{box-shadow:0 10px 22px rgba(127,12,19,.18)}
+.cat{background:#fff;border:2px solid var(--line);border-top:4px solid var(--gold);border-radius:18px;box-shadow:0 2px 10px rgba(127,12,19,.07)}
+.cat h3{color:var(--rust)}
+.cat[open] summary{background:#fff3dc}
+.cat .chev,.cat[open] .chev{background:var(--gold);color:var(--rust-d);border:0;font-weight:700}
+.prods{border-top:1px dashed #e3c9a5}
+.prod{border-radius:12px;overflow:hidden}
+.about{background:#fff;border-top:0;border-bottom:0}
+.about h2{color:var(--rust-d)}
+.about .scrap{background:#ffe9b8;color:#6a3a1c}
+.why{background:var(--rust-d);color:#fff}
+.why .st h2{color:var(--gold)}
+.why .sub{color:#fff;opacity:.85}
+.why .card{background:rgba(255,255,255,.08);border:2px solid rgba(242,182,60,.4);border-radius:18px}
+.why .card h3{color:var(--gold)}
+.info{background:#fff;border:2px solid var(--line);border-radius:18px}
+.info b{color:var(--rust)}
+.map{border:2px solid var(--line);border-radius:18px}
+.sug{background:#fff9ee;border-top:0}
+.sug h2{color:var(--rust-d)}
+.sug textarea{border:2px solid #e3c9a5;border-radius:12px}
+.coupon{background:#fff}
+footer{background:#2b0a0d}
+footer .brand b{font-family:"Lilita One","Arial Black",system-ui,sans-serif;font-weight:400;color:var(--gold)}
+footer h4{color:var(--gold)}
+
+.coupon .seal{position:relative;top:auto;right:auto;width:68px;height:68px;margin:0 auto 12px}
+.mk{width:46px;height:46px;display:block}
 /* ---------- responsivo ---------- */
 @media(max-width:980px){
   nav.menu{display:none}
@@ -217,11 +266,17 @@ footer .copy{border-top:1px solid rgba(224,210,182,.2);padding-top:16px;display:
   footer .cols{grid-template-columns:1fr 1fr}
 }
 @media(max-width:760px){
+  .topbar .mid{display:none}
+  .topbar .side{display:none}
+  .topbar .ig-side{display:flex;width:100%;justify-content:center}
+  .topbar .ig-side a:last-child{display:none}
+  .topbar .wrap{justify-content:center}
+  .herobtns{flex-direction:column;align-items:stretch}
+  .herobtns .btn{justify-content:center}
+  html{scroll-padding-top:70px}
   body{padding-bottom:76px}
   .wrap{padding:0 16px}
   section{padding:38px 0}
-  .topbar .side{display:none}
-  .topbar .mid{font-size:.66rem}
   header.main .wrap{min-height:58px}
   .brand b{font-size:1.55rem}
   .hero .wrap{grid-template-columns:1fr;text-align:center;min-height:0;padding-top:26px;padding-bottom:34px;gap:20px}
@@ -245,7 +300,8 @@ footer .copy{border-top:1px solid rgba(224,210,182,.2);padding-top:16px;display:
   .info .btn{flex:1 1 100%;justify-content:center}
   .map{min-height:250px}
   .coupon{transform:none}
-  footer .cols{grid-template-columns:1fr;gap:22px}
+  footer .cols{grid-template-columns:1fr 1fr;gap:22px}
+  footer .cols>div:first-child,footer .cols>div:last-child{grid-column:1/-1}
   .fab{right:12px;bottom:12px;padding:13px 20px}
 }
 @media(max-width:420px){.catbar{grid-template-columns:repeat(2,1fr)}}
@@ -253,13 +309,12 @@ footer .copy{border-top:1px solid rgba(224,210,182,.2);padding-top:16px;display:
 </style>
 </head>
 <body>
-<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="i-cube" viewBox="0 0 24 24"><path d="M3 7.500l9-4.500 9 4.500v9L12 21l-9-4.500z"/><path d="M3 7.500l9 4.500 9-4.500M12 12v9"/></symbol><symbol id="i-pan" viewBox="0 0 24 24"><path d="M4 10h16"/><path d="M5 10v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8"/><path d="M10 7h4"/><path d="M2 13h3M19 13h3"/></symbol><symbol id="i-broom" viewBox="0 0 24 24"><path d="M12 2v8"/><path d="M8 10h8l3.500 11h-15z"/><path d="M9 14l-.5 7M12 14v7M15 14l.5 7"/></symbol><symbol id="i-box" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></symbol><symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c0 4-5 6-5 11a5 5 0 0 0 10 0c0-3-2-5-3-7-1 2-1.500 3-2 3 0-3 0-5 0-7z"/></symbol><symbol id="i-cup" viewBox="0 0 24 24"><path d="M10 2h4v4l2 3v11a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V9l2-3z"/><path d="M8 13h8"/></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20l1-5L16 4l4 4L9 19z"/><path d="M14 6l4 4"/></symbol><symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4"/><path d="M4 12v8h16v-8M12 8v12"/><path d="M12 8c-2.500 0-4-1-4-2.500S9.500 3 11 4.500 12 8 12 8zm0 0c2.500 0 4-1 4-2.500S14.500 3 13 4.500 12 8 12 8z"/></symbol><symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19C4 10 9 4 20 4c0 11-6 16-15 15z"/><path d="M5 19c3-5 6-8 10-10"/></symbol><symbol id="i-store" viewBox="0 0 24 24"><path d="M4 9l1.500-5h13L20 9"/><path d="M4 9a2.700 2.700 0 0 0 5.300 0 2.700 2.700 0 0 0 5.400 0A2.700 2.700 0 0 0 20 9"/><path d="M5 12v8h14v-8M10 20v-5h4v5"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol><symbol id="i-hands" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.500"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6M15 14.500c3 0 6 1.500 6 5.500"/></symbol><symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.500 14L7 21l5-3 5 3-1.500-7"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.500"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="1"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.700 5.600 6.100.9-4.400 4.300 1 6.100L12 17l-5.400 2.900 1-6.100L3.200 9.500l6.100-.9z"/></symbol></svg>
 
 <div class="topbar">
  <div class="wrap">
-  <div class="side"><a href="#onde"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg> Paulicéia · São Bernardo do Campo</a></div>
+  <div class="side"><a href="#onde">📍 Paulicéia · São Bernardo do Campo</a></div>
   <div class="mid">Pergunte antes de vir. Respondemos pelo WhatsApp se temos o item.</div>
-  <div class="side"><a href="#produtos">Produtos</a><a href="#sugestao">Sugestões</a></div>
+  <div class="side ig-side"><a href="https://www.instagram.com/maneki_vp/" target="_blank" rel="noopener">Instagram @maneki_vp</a><a href="#produtos">Produtos</a></div>
  </div>
 </div>
 
@@ -287,9 +342,10 @@ footer .copy{border-top:1px solid rgba(224,210,182,.2);padding-top:16px;display:
    <h1><span>Utilidades.</span><span>Presentes.</span><span>Tudo para sua casa.</span></h1>
    <p class="tag">Com atendimento de loja de bairro.</p>
    <p class="lead">Utilidades, limpeza, cozinha, papelaria e presentes em um só lugar.</p>
-   <a class="btn btn-dark" href="#produtos">Ver produtos →</a>
-   &nbsp;
-   <a class="btn btn-line" href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Maneki.%20Voc%C3%AAs%20t%C3%AAm...">Perguntar pelo WhatsApp</a>
+   <div class="herobtns">
+    <a class="btn btn-dark" href="#produtos">Ver produtos →</a>
+    <a class="btn btn-line" href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Maneki.%20Voc%C3%AAs%20t%C3%AAm...">Perguntar pelo WhatsApp</a>
+   </div>
   </div>
   <div class="art">
    <img src="logo.jpg" alt="Logo da Maneki Variedades, com dois gatos da sorte (maneki-neko)" width="380" height="380">
@@ -300,10 +356,10 @@ footer .copy{border-top:1px solid rgba(224,210,182,.2);padding-top:16px;display:
 
 <div class="perks">
  <div class="wrap">
-  <div class="perk"><span class="i"><svg class="ic" aria-hidden="true"><use href="#i-store"/></svg></span><div><b>Loja de bairro</b><span>Atendimento de pertinho, todo dia.</span></div></div>
-  <div class="perk"><span class="i"><svg class="ic" aria-hidden="true"><use href="#i-cube"/></svg></span><div><b>Muita variedade</b><span>Do essencial da casa aos presentes.</span></div></div>
-  <div class="perk"><span class="i"><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg></span><div><b>Presentes</b><span>Opções para quem você gosta.</span></div></div>
-  <div class="perk"><span class="i"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></span><div><b>Pergunte antes de vir</b><span>Respondemos pelo WhatsApp.</span></div></div>
+  <div class="perk"><span class="i">🏡</span><div><b>Loja de bairro</b><span>Atendimento de pertinho, todo dia.</span></div></div>
+  <div class="perk"><span class="i">🧺</span><div><b>Muita variedade</b><span>Do essencial da casa aos presentes.</span></div></div>
+  <div class="perk"><span class="i">🎁</span><div><b>Presentes</b><span>Opções para quem você gosta.</span></div></div>
+  <div class="perk"><span class="i">💬</span><div><b>Pergunte antes de vir</b><span>Respondemos pelo WhatsApp.</span></div></div>
  </div>
 </div>
 
@@ -313,47 +369,47 @@ footer .copy{border-top:1px solid rgba(224,210,182,.2);padding-top:16px;display:
   <p class="sub">Toque em uma categoria para ver os produtos.</p>
 
   <div class="catbar">
-   <a class="cat-link" href="#cat-cozinha" data-open="cozinha"><span class="blob"><svg class="ic" aria-hidden="true"><use href="#i-pan"/></svg></span><b>Cozinha</b><small>Panelas e utensílios</small></a>
-   <a class="cat-link" href="#cat-limpeza" data-open="limpeza"><span class="blob"><svg class="ic" aria-hidden="true"><use href="#i-broom"/></svg></span><b>Limpeza</b><small>Vassouras, rodos e panos</small></a>
-   <a class="cat-link" href="#cat-casa" data-open="casa"><span class="blob"><svg class="ic" aria-hidden="true"><use href="#i-box"/></svg></span><b>Casa e organização</b><small>Utilidades para o lar</small></a>
-   <a class="cat-link" href="#cat-carvao" data-open="carvao"><span class="blob"><svg class="ic" aria-hidden="true"><use href="#i-flame"/></svg></span><b>Carvão</b><small>Para o churrasco</small></a>
-   <a class="cat-link" href="#cat-bebidas" data-open="bebidas"><span class="blob"><svg class="ic" aria-hidden="true"><use href="#i-cup"/></svg></span><b>Bebidas</b><small>Refrigerantes</small></a>
-   <a class="cat-link" href="#cat-papelaria" data-open="papelaria"><span class="blob"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></span><b>Papelaria</b><small>Escola e casa</small></a>
-   <a class="cat-link" href="#cat-presentes" data-open="presentes"><span class="blob"><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg></span><b>Presentes</b><small>Para presentear</small></a>
-   <a class="cat-link" href="#cat-natura" data-open="natura"><span class="blob"><svg class="ic" aria-hidden="true"><use href="#i-leaf"/></svg></span><b>Natura</b><small>Cuidados e perfumaria</small></a>
+   <a class="cat-link" href="#cat-cozinha" data-open="cozinha"><span class="blob">🍳</span><b>Cozinha</b><small>Panelas e utensílios</small></a>
+   <a class="cat-link" href="#cat-limpeza" data-open="limpeza"><span class="blob">🧹</span><b>Limpeza</b><small>Vassouras, rodos e panos</small></a>
+   <a class="cat-link" href="#cat-casa" data-open="casa"><span class="blob">🗑️</span><b>Casa e organização</b><small>Utilidades para o lar</small></a>
+   <a class="cat-link" href="#cat-carvao" data-open="carvao"><span class="blob">🔥</span><b>Carvão</b><small>Para o churrasco</small></a>
+   <a class="cat-link" href="#cat-bebidas" data-open="bebidas"><span class="blob">🥤</span><b>Bebidas</b><small>Refrigerantes</small></a>
+   <a class="cat-link" href="#cat-papelaria" data-open="papelaria"><span class="blob">✏️</span><b>Papelaria</b><small>Escola e casa</small></a>
+   <a class="cat-link" href="#cat-presentes" data-open="presentes"><span class="blob">🎁</span><b>Presentes</b><small>Para presentear</small></a>
+   <a class="cat-link" href="#cat-natura" data-open="natura"><span class="blob">🌿</span><b>Natura</b><small>Cuidados e perfumaria</small></a>
   </div>
 
   <div class="cats">
    <details class="cat" id="cat-cozinha">
-    <summary><span class="ico"><svg class="ic" aria-hidden="true"><use href="#i-pan"/></svg></span><span class="txt"><h3>Cozinha</h3><p>Panelas e utensílios para o preparo do dia a dia.</p></span><span class="chev" aria-hidden="true">▾</span></summary>
+    <summary><span class="ico">🍳</span><span class="txt"><h3>Cozinha</h3><p>Panelas e utensílios para o preparo do dia a dia.</p></span><span class="chev" aria-hidden="true">▾</span></summary>
     <ul class="prods" data-cat="cozinha"></ul>
    </details>
    <details class="cat" id="cat-limpeza">
-    <summary><span class="ico"><svg class="ic" aria-hidden="true"><use href="#i-broom"/></svg></span><span class="txt"><h3>Limpeza</h3><p>Vassouras, rodos, panos de chão e panos de pia.</p></span><span class="chev" aria-hidden="true">▾</span></summary>
+    <summary><span class="ico">🧹</span><span class="txt"><h3>Limpeza</h3><p>Vassouras, rodos, panos de chão e panos de pia.</p></span><span class="chev" aria-hidden="true">▾</span></summary>
     <ul class="prods" data-cat="limpeza"></ul>
    </details>
    <details class="cat" id="cat-casa">
-    <summary><span class="ico"><svg class="ic" aria-hidden="true"><use href="#i-box"/></svg></span><span class="txt"><h3>Casa e organização</h3><p>Sacos de lixo e outras utilidades para o lar.</p></span><span class="chev" aria-hidden="true">▾</span></summary>
+    <summary><span class="ico">🗑️</span><span class="txt"><h3>Casa e organização</h3><p>Sacos de lixo e outras utilidades para o lar.</p></span><span class="chev" aria-hidden="true">▾</span></summary>
     <ul class="prods" data-cat="casa"></ul>
    </details>
    <details class="cat" id="cat-carvao">
-    <summary><span class="ico"><svg class="ic" aria-hidden="true"><use href="#i-flame"/></svg></span><span class="txt"><h3>Carvão</h3><p>Para o seu churrasco de fim de semana.</p></span><span class="chev" aria-hidden="true">▾</span></summary>
+    <summary><span class="ico">🔥</span><span class="txt"><h3>Carvão</h3><p>Para o seu churrasco de fim de semana.</p></span><span class="chev" aria-hidden="true">▾</span></summary>
     <ul class="prods" data-cat="carvao"></ul>
    </details>
    <details class="cat" id="cat-bebidas">
-    <summary><span class="ico"><svg class="ic" aria-hidden="true"><use href="#i-cup"/></svg></span><span class="txt"><h3>Bebidas</h3><p>Refrigerantes para completar a compra.</p></span><span class="chev" aria-hidden="true">▾</span></summary>
+    <summary><span class="ico">🥤</span><span class="txt"><h3>Bebidas</h3><p>Refrigerantes para completar a compra.</p></span><span class="chev" aria-hidden="true">▾</span></summary>
     <ul class="prods" data-cat="bebidas"></ul>
    </details>
    <details class="cat" id="cat-papelaria">
-    <summary><span class="ico"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></span><span class="txt"><h3>Papelaria</h3><p>Itens de papelaria para escola e casa.</p></span><span class="chev" aria-hidden="true">▾</span></summary>
+    <summary><span class="ico">✏️</span><span class="txt"><h3>Papelaria</h3><p>Itens de papelaria para escola e casa.</p></span><span class="chev" aria-hidden="true">▾</span></summary>
     <ul class="prods" data-cat="papelaria"></ul>
    </details>
    <details class="cat" id="cat-presentes">
-    <summary><span class="ico"><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg></span><span class="txt"><h3>Presentes</h3><p>Opções para presentear quem você gosta.</p></span><span class="chev" aria-hidden="true">▾</span></summary>
+    <summary><span class="ico">🎁</span><span class="txt"><h3>Presentes</h3><p>Opções para presentear quem você gosta.</p></span><span class="chev" aria-hidden="true">▾</span></summary>
     <ul class="prods" data-cat="presentes"></ul>
    </details>
    <details class="cat" id="cat-natura">
-    <summary><span class="ico"><svg class="ic" aria-hidden="true"><use href="#i-leaf"/></svg></span><span class="txt"><h3>Produtos Natura</h3><p>Cuidados e perfumaria Natura.</p></span><span class="chev" aria-hidden="true">▾</span></summary>
+    <summary><span class="ico">🌿</span><span class="txt"><h3>Produtos Natura</h3><p>Cuidados e perfumaria Natura.</p></span><span class="chev" aria-hidden="true">▾</span></summary>
     <ul class="prods" data-cat="natura"></ul>
    </details>
   </div>
@@ -371,10 +427,10 @@ footer .copy{border-top:1px solid rgba(224,210,182,.2);padding-top:16px;display:
    <h2>Cuidado de bairro.<br>Escolhido para a sua casa.</h2>
    <p>A Maneki atende Paulicéia desde 2006. Aqui você encontra do essencial da casa até presentes, com a conversa de quem conhece o freguês pelo nome.</p>
    <div class="mini">
-    <div><i><svg class="ic" aria-hidden="true"><use href="#i-store"/></svg></i>Loja de<br>bairro</div>
-    <div><i><svg class="ic" aria-hidden="true"><use href="#i-cube"/></svg></i>Muita<br>variedade</div>
-    <div><i><svg class="ic" aria-hidden="true"><use href="#i-hands"/></svg></i>Atendimento<br>próximo</div>
-    <div><i><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg></i>Para<br>presentear</div>
+    <div><i>🏡</i>Loja de<br>bairro</div>
+    <div><i>🧺</i>Muita<br>variedade</div>
+    <div><i>🤝</i>Atendimento<br>próximo</div>
+    <div><i>🎁</i>Para<br>presentear</div>
    </div>
    <div><a class="btn btn-dark" href="#onde">Visite a loja</a></div>
    <div class="scrap">Mais de 20 anos fazendo parte do dia a dia do bairro.</div>
@@ -387,9 +443,9 @@ footer .copy{border-top:1px solid rgba(224,210,182,.2);padding-top:16px;display:
   <div class="st"><h2>Por que a Maneki?</h2></div>
   <p class="sub">Há mais de 20 anos atendendo o bairro.</p>
   <div class="grid">
-   <div class="card"><div class="i"><svg class="ic" aria-hidden="true"><use href="#i-award"/></svg></div><h3>Mais de 20 anos de tradição</h3><p>Desde 2006, uma loja que faz parte do dia a dia do bairro.</p></div>
-   <div class="card"><div class="i"><svg class="ic" aria-hidden="true"><use href="#i-cube"/></svg></div><h3>Variedade</h3><p>Do essencial da casa até presentes, em um só lugar.</p></div>
-   <div class="card"><div class="i"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></div><h3>Atendimento próximo</h3><p>Pergunte pelo WhatsApp antes de vir e economize tempo.</p></div>
+   <div class="card"><div class="i">🏮</div><h3>Mais de 20 anos de tradição</h3><p>Desde 2006, uma loja que faz parte do dia a dia do bairro.</p></div>
+   <div class="card"><div class="i">🧺</div><h3>Variedade</h3><p>Do essencial da casa até presentes, em um só lugar.</p></div>
+   <div class="card"><div class="i">💬</div><h3>Atendimento próximo</h3><p>Pergunte pelo WhatsApp antes de vir e economize tempo.</p></div>
   </div>
  </div>
 </section>
@@ -404,9 +460,11 @@ footer .copy{border-top:1px solid rgba(224,210,182,.2);padding-top:16px;display:
     <p><b>Cidade</b>São Bernardo do Campo - SP</p>
     <p><b>Horário</b>Segunda a sábado: 9h às 18h<br>Domingo: 8h às 12h</p>
     <p><b>WhatsApp</b><span id="waTxt">PREENCHER: (00) 00000-0000</span></p>
+    <p><b>Instagram</b><a href="https://www.instagram.com/maneki_vp/" target="_blank" rel="noopener">@maneki_vp</a></p>
     <div class="btnrow">
-     <a class="btn btn-dark" href="https://www.google.com/maps/search/?api=1&query=Rua+Martins+507+Paulic%C3%A9ia+S%C3%A3o+Bernardo+do+Campo+SP" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg> Como chegar</a>
+     <a class="btn btn-dark" href="https://www.google.com/maps/search/?api=1&query=Rua+Martins+507+Paulic%C3%A9ia+S%C3%A3o+Bernardo+do+Campo+SP" target="_blank" rel="noopener">📍 Como chegar</a>
      <a class="btn btn-wa" href="https://wa.me/5500000000000">Chamar no WhatsApp</a>
+     <a class="btn btn-ig" href="https://www.instagram.com/maneki_vp/" target="_blank" rel="noopener"><svg class="igi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.200" cy="6.800" r="1" fill="currentColor" stroke="none"/></svg> Instagram</a>
     </div>
    </div>
    <iframe class="map" title="Mapa da Maneki Variedades e Presentes" loading="lazy" style="border:0;padding:0" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Rua+Martins,+507,+Paulic%C3%A9ia,+S%C3%A3o+Bernardo+do+Campo,+SP&output=embed"></iframe>
@@ -424,7 +482,7 @@ footer .copy{border-top:1px solid rgba(224,210,182,.2);padding-top:16px;display:
      <label for="sugMsg"><b>O que você gostaria de encontrar na Maneki?</b></label>
      <textarea id="sugMsg" maxlength="500" required placeholder="Escreva aqui sua sugestão..."></textarea>
      <div class="hp" aria-hidden="true"><label>Não preencha <input type="text" id="sugHp" tabindex="-1" autocomplete="off"></label></div>
-     <p class="note"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg> Anônimo: não pedimos nome nem contato. Não escreva dados pessoais.</p>
+     <p class="note">🔒 Anônimo: não pedimos nome nem contato. Não escreva dados pessoais.</p>
      <button class="btn btn-rust" type="submit" id="sugBtn">Enviar sugestão</button>
      <p class="err" id="sugErr" hidden></p>
     </form>
@@ -435,11 +493,12 @@ footer .copy{border-top:1px solid rgba(224,210,182,.2);padding-top:16px;display:
     </div>
    </div>
    <div class="coupon">
-    <span class="seal" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg></span>
+    <span class="seal" aria-hidden="true"><svg class="mk" viewBox="0 0 48 48" aria-hidden="true"><g stroke="#7f0c13" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 45c-1-10 3-16 12-16s13 6 12 16z" fill="#fff"/><path d="M15 15l-1.500-10 8.500 5.500zM33 15l1.500-10-8.500 5.500z" fill="#fff"/><path d="M16 12l-.6-4 3.400 2.300zM32 12l.6-4-3.400 2.300z" fill="#f2b63c" stroke="none"/><circle cx="24" cy="20" r="10.500" fill="#fff"/><rect x="6.500" y="19" width="7.500" height="13" rx="3.750" transform="rotate(-12 10 25)" fill="#fff"/><path d="M17 29.500q7 4 14 0" fill="none" stroke="#b3121b" stroke-width="3"/></g><circle cx="24" cy="33" r="2.600" fill="#f2b63c" stroke="#7f0c13" stroke-width=".9"/><path d="M24 31.500v2.400" stroke="#7f0c13" stroke-width=".8"/><g fill="none" stroke="#2b1a14" stroke-width="1.300" stroke-linecap="round"><path d="M18.500 19.500q2-2.200 4 0M25.500 19.500q2-2.200 4 0"/><path d="M22 24.500q2 2 4 0"/></g><ellipse cx="24" cy="22.500" rx="1.200" ry=".9" fill="#b3121b"/><path d="M17.500 22.500h-3M17.800 24.200l-2.800 1M30.500 22.500h3M30.200 24.200l2.800 1" stroke="#2b1a14" stroke-width=".7" stroke-linecap="round"/><ellipse cx="24" cy="40" rx="5.200" ry="3.800" fill="#f2b63c" stroke="#7f0c13" stroke-width="1"/><path d="M21.500 40h5" stroke="#7f0c13" stroke-width=".9" stroke-linecap="round"/></svg></span>
     <small>Precisa de algo?</small>
     <h3>Pergunte antes de vir</h3>
     <p>Mande uma mensagem e a gente responde se tem o item.</p>
     <a class="btn btn-wa" href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Maneki.">Falar no WhatsApp</a>
+    <p style="margin:14px 0 0"><a href="https://www.instagram.com/maneki_vp/" target="_blank" rel="noopener" style="color:var(--rust);font-weight:700"><svg class="igi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.200" cy="6.800" r="1" fill="currentColor" stroke="none"/></svg> Siga @maneki_vp</a></p>
    </div>
   </div>
  </div>
@@ -477,6 +536,7 @@ footer .copy{border-top:1px solid rgba(224,210,182,.2);padding-top:16px;display:
      <li>São Bernardo do Campo - SP</li>
      <li>Seg a sáb: 9h às 18h</li>
      <li>Domingo: 8h às 12h</li>
+     <li><a href="https://www.instagram.com/maneki_vp/" target="_blank" rel="noopener">Instagram @maneki_vp</a></li>
     </ul>
    </div>
   </div>
