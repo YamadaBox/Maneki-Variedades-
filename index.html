@@ -569,7 +569,7 @@ var PRODUTOS = {
     var lista=PRODUTOS[ul.getAttribute('data-cat')]||[];
     if(!lista.length){
       var li=document.createElement('li'); li.className='empty';
-      li.innerHTML='Em breve por aqui. <a href="'+wa('Olá! Vim pelo site da Maneki. Vocês têm...')+'">Pergunte pelo WhatsApp</a> o que temos.';
+      li.innerHTML='Em breve por aqui. <a href="'+wa('Olá, vim pelo site da Maneki! Gostaria mais informações.')+'">Pergunte pelo WhatsApp</a> o que temos.';
       ul.appendChild(li); return;
     }
     lista.forEach(function(x){
