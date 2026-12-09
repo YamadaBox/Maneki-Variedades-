@@ -24,7 +24,7 @@
   --sans:"Jost","Trebuchet MS","Segoe UI",system-ui,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
+html{overflow-anchor:none;scroll-behavior:smooth;scroll-padding-top:90px}
 body{font-family:var(--sans);color:var(--ink);background:var(--cream);line-height:1.55;font-size:16px}
 a{color:inherit}
 img{max-width:100%}
@@ -650,7 +650,24 @@ var FORM_ENTRY  = "entry.569803264";
    o mapa só carrega quando a pessoa chega perto dele, sem roubar o foco da tela. */
 (function(){
   if('scrollRestoration' in history){history.scrollRestoration='manual';}
-  if(!location.hash){window.scrollTo(0,0);}
+  /* Trava de topo: nos primeiros segundos, se a tela for empurrada para baixo
+     sem que a pessoa tenha tocado ou rolado, volta para o topo. */
+  if(!location.hash){
+    var tocou=false, root=document.documentElement;
+    function topo(){
+      if(tocou||window.scrollY<=0) return;
+      root.style.scrollBehavior='auto'; window.scrollTo(0,0); root.style.scrollBehavior='';
+    }
+    ['touchstart','pointerdown','mousedown','wheel','keydown'].forEach(function(ev){
+      window.addEventListener(ev,function(){tocou=true;},{passive:true,once:true});
+    });
+    window.addEventListener('scroll',topo,{passive:true});
+    window.addEventListener('pageshow',topo);
+    window.addEventListener('load',topo);
+    [50,200,500,1000,2000,3500].forEach(function(t){setTimeout(topo,t);});
+    setTimeout(function(){window.removeEventListener('scroll',topo);},4000);
+    topo();
+  }
   var m=document.querySelector('iframe[data-src]');
   if(!m) return;
   function load(){ if(m.getAttribute('data-src')){ m.src=m.getAttribute('data-src'); m.removeAttribute('data-src'); } }
