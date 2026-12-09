@@ -485,7 +485,7 @@ footer h4{color:var(--gold)}
      <a class="btn btn-ig" href="https://www.instagram.com/maneki_vp/" target="_blank" rel="noopener"><svg class="igi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.200" cy="6.800" r="1" fill="currentColor" stroke="none"/></svg> Instagram</a>
     </div>
    </div>
-   <iframe class="map" title="Mapa da Maneki Variedades e Presentes" loading="lazy" style="border:0;padding:0" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Rua+Martins,+507,+Paulic%C3%A9ia,+S%C3%A3o+Bernardo+do+Campo,+SP&output=embed"></iframe>
+   <iframe class="map" title="Mapa da Maneki Variedades e Presentes" style="border:0;padding:0" referrerpolicy="no-referrer-when-downgrade" data-src="https://www.google.com/maps?q=Rua+Martins,+507,+Paulic%C3%A9ia,+S%C3%A3o+Bernardo+do+Campo,+SP&output=embed" tabindex="-1"></iframe>
   </div>
  </div>
 </section>
@@ -618,8 +618,8 @@ var PRODUTOS = {
 /* ===== PREENCHER: dados do Google Forms (veja as instrucoes enviadas na conversa) =====
    FORM_ACTION: link do formulario terminando em /formResponse
    FORM_ENTRY : codigo do campo, no formato entry.1234567890 */
-var FORM_ACTION = "PREENCHER_LINK_formResponse";
-var FORM_ENTRY  = "PREENCHER_entry.0000000000";
+var FORM_ACTION = "https://docs.google.com/forms/d/e/1FAIpQLSci7N2pVc3H4GehQtivlYmAoIDcHmCvROwpKxYWMYnG2jmFNg/formResponse";
+var FORM_ENTRY  = "entry.569803264";
 
 (function(){
   var f=document.getElementById('sugForm'), ok=document.getElementById('sugOk'),
@@ -643,6 +643,20 @@ var FORM_ENTRY  = "PREENCHER_entry.0000000000";
   document.getElementById('sugReset').addEventListener('click',function(){
     f.reset(); btn.disabled=false; ok.hidden=true; f.hidden=false; msg.focus();
   });
+})();
+</script>
+<script>
+/* Evita que a página abra rolada para baixo no celular:
+   o mapa só carrega quando a pessoa chega perto dele, sem roubar o foco da tela. */
+(function(){
+  if('scrollRestoration' in history){history.scrollRestoration='manual';}
+  if(!location.hash){window.scrollTo(0,0);}
+  var m=document.querySelector('iframe[data-src]');
+  if(!m) return;
+  function load(){ if(m.getAttribute('data-src')){ m.src=m.getAttribute('data-src'); m.removeAttribute('data-src'); } }
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es,ob){ if(es[0].isIntersecting){load();ob.disconnect();} },{rootMargin:'300px'}).observe(m);
+  } else { window.addEventListener('load',load); }
 })();
 </script>
 </body>
