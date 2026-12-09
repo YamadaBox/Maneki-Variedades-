@@ -259,6 +259,24 @@ footer h4{color:var(--gold)}
 
 .coupon .seal{position:relative;top:auto;right:auto;width:68px;height:68px;margin:0 auto 12px}
 .mk{width:46px;height:46px;display:block}
+/* ---------- Hero compacto + efeitos ---------- */
+.hero{padding:0}
+.hero .wrap{min-height:0;padding-top:26px;padding-bottom:40px;gap:40px;align-items:center}
+.hero h1{margin-bottom:12px}
+.hero h1 span{display:inline}
+.hero h1 span:last-child{display:block}
+.hero .tag{margin-bottom:10px}
+.hero p.lead{margin-bottom:20px}
+.hero .place{margin-bottom:12px}
+.hero .art img{position:relative;z-index:1;animation:bob 6s ease-in-out infinite}
+.hero .art::before{content:"";position:absolute;inset:-26px;border-radius:50%;background:radial-gradient(circle,rgba(242,182,60,.55),rgba(242,182,60,0) 66%);animation:glow 4s ease-in-out infinite}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:14px;z-index:2;background:radial-gradient(circle at 50% 0,transparent 13px,#fff 14px) 0 0/28px 14px repeat-x}
+.sparks{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.sparks i{position:absolute;bottom:-10px;width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px 2px rgba(242,182,60,.7);opacity:0;animation:rise 9s linear infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes glow{0%,100%{opacity:.55;transform:scale(.97)}50%{opacity:1;transform:scale(1.05)}}
+@keyframes rise{0%{transform:translateY(0) scale(.6);opacity:0}12%{opacity:.9}100%{transform:translateY(-420px) scale(1);opacity:0}}
+@media (prefers-reduced-motion:reduce){.hero .art img,.hero .art::before,.sparks i{animation:none!important}.sparks{display:none}}
 /* ---------- responsivo ---------- */
 @media(max-width:980px){
   nav.menu{display:none}
@@ -336,10 +354,11 @@ footer h4{color:var(--gold)}
 </header>
 
 <section class="hero" id="top">
+ <div class="sparks" aria-hidden="true"><i style="left:6%;animation-delay:0s;animation-duration:9s"></i><i style="left:18%;animation-delay:3s;animation-duration:11s"></i><i style="left:31%;animation-delay:6s;animation-duration:8s"></i><i style="left:47%;animation-delay:1.5s;animation-duration:10s"></i><i style="left:58%;animation-delay:4.5s;animation-duration:12s"></i><i style="left:72%;animation-delay:2s;animation-duration:9s"></i><i style="left:84%;animation-delay:5.5s;animation-duration:10s"></i><i style="left:93%;animation-delay:7s;animation-duration:11s"></i></div>
  <div class="wrap">
   <div>
    <span class="place">Desde 2006 · Paulicéia, São Bernardo do Campo</span>
-   <h1><span>Utilidades.</span><span>Presentes.</span><span>Tudo para sua casa.</span></h1>
+   <h1><span>Utilidades.</span> <span>Presentes.</span><span>Tudo para sua casa.</span></h1>
    <p class="tag">Com atendimento de loja de bairro.</p>
    <p class="lead">Utilidades, limpeza, cozinha, papelaria e presentes em um só lugar.</p>
    <div class="herobtns">
@@ -349,7 +368,6 @@ footer h4{color:var(--gold)}
   </div>
   <div class="art">
    <img src="logo.jpg" alt="Logo da Maneki Variedades, com dois gatos da sorte (maneki-neko)" width="380" height="380">
-   <span class="label">desde 2006</span>
   </div>
  </div>
 </section>
@@ -569,7 +587,7 @@ var PRODUTOS = {
     var lista=PRODUTOS[ul.getAttribute('data-cat')]||[];
     if(!lista.length){
       var li=document.createElement('li'); li.className='empty';
-      li.innerHTML='Em breve por aqui. <a href="'+wa('Olá, vim pelo site da Maneki! Gostaria mais informações.')+'">Pergunte pelo WhatsApp</a> o que temos.';
+      li.innerHTML='Em breve por aqui. <a href="'+wa('Olá! Vim pelo site da Maneki. Vocês têm...')+'">Pergunte pelo WhatsApp</a> o que temos.';
       ul.appendChild(li); return;
     }
     lista.forEach(function(x){
